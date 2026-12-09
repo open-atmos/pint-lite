@@ -33,7 +33,9 @@ dev = [
     "pytest",
     "matplotlib",
     "pylint",
-    "open-atmos-jupyter-utils"
+    "open-atmos-jupyter-utils",
+    "nbclient",
+    "nbformat",
 ]
 
 CI_version_pins = [
