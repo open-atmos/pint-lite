@@ -38,7 +38,7 @@ dev = [
 CI_version_pins = [
     "scipy==1.18.1",
     "numba==0.68.1",
-    "pint==0.24.4",
+    "pint==0.26.2",
     "matplotlib==3.11.2",
 ]
 
