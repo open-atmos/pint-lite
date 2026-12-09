@@ -5,7 +5,8 @@ defaults:
     shell: bash -ex {0}
 
 env:
-  pytest_options: "--durations=10 -v -s -We -p no:unraisableexception"
+  PYTHONWARNINGS: "error"
+  PYTEST_ADDOPTS: "--durations=10 -v -s -We"
 
 on:
   push:
