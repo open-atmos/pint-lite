@@ -24,13 +24,11 @@ UNITS = {
         "newton",
         "bar",
         "atm",
-        "Hg",
         "inch",
         "permille",
         "percent",
         "cc",
         "psi",
-        "mmHg",
     ),
     "short": (
         "b",
@@ -47,6 +45,7 @@ UNITS = {
         "h",
         "N",
         "W",
+        "mmHg",
     ),
 }
 
