@@ -3,8 +3,15 @@ simplified interface to pint physical units package
 """
 
 from collections import namedtuple
+from importlib.metadata import PackageNotFoundError, version
 
 import pint
+
+try:
+    __version__ = version(__name__)
+except PackageNotFoundError:
+    # package is not installed
+    pass
 
 UNITS = {
     "long": (
