@@ -29,6 +29,7 @@ UNITS = {
         "percent",
         "cc",
         "psi",
+        "mHg",
     ),
     "short": (
         "b",
@@ -45,7 +46,7 @@ UNITS = {
         "h",
         "N",
         "W",
-        "mmHg",
+        "mHg",
     ),
 }
 
