@@ -5,7 +5,6 @@ defaults:
     shell: bash -ex {0}
 
 env:
-  PYTHONWARNINGS: "error"
   PYTEST_ADDOPTS: "--durations=10 -v -s -We"
 
 on:
