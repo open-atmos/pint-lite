@@ -4,6 +4,9 @@ defaults:
   run:
     shell: bash -ex {0}
 
+env:
+  pytest_options: "--durations=10 -v -s -We -p no:unraisableexception"
+
 on:
   push:
     branches: [ main ]
