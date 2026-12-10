@@ -22,7 +22,6 @@ classifiers = [
 ]
 
 dependencies = [
-
     "pint",
 ]
 
@@ -40,21 +39,13 @@ dev = [
 ]
 
 CI_version_pins = [
-    "scipy==1.18.1",
-    "numba==0.68.1",
-    "pint==0.26.2",
-    "matplotlib==3.11.2",
-    "open-atmos-jupyter-utils==1.5.2",
-    "nbclient==0.11.0",
-    "nbformat==5.11.1",
-    "pytest==9.2.0",
-    "ipykernel==7.4.0"
-]
+    "pint==0.25.3; python_version == '3.11'",
+    "pint==0.26.2; python_version != '3.11'",
 
-CI_version_pins_python_3_11 = [
-    "scipy==1.17.1",
+    "scipy==1.17.1; python_version == '3.11'",
+    "scipy==1.18.1; python_version != '3.11'",
+
     "numba==0.68.1",
-    "pint==0.25.3",
     "matplotlib==3.11.2",
     "open-atmos-jupyter-utils==1.5.2",
     "nbclient==0.11.0",
