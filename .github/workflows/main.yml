@@ -59,7 +59,12 @@ jobs:
       - run: pip install -e .
       - run: python -c "import pint_lite"
       - run: pip install -e .[dev,CI_version_pins]
-      - run: pytest
+      - run: pytest -k "not test_pint_lite_examples"
+
+      - name: Execute notebooks on one platform only
+        if: matrix.os == 'ubuntu-latest'
+        run: pytest -k "test_pint_lite_examples"
+
 
   package:
     runs-on: ubuntu-latest
