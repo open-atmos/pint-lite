@@ -13,7 +13,7 @@ except PackageNotFoundError:
     # package is not installed
     pass
 
-UNITS = {
+__DEFAULT_UNITS = {
     "long": (
         "meter",
         "metre",
@@ -57,51 +57,52 @@ UNITS = {
     ),
 }
 
-PREFIXES = {
+__DEFAULT_PREFIXES = {
     "short": ("n", "u", "m", "c", "d", "", "h", "k"),
     "long": ("nano", "micro", "milli", "centi", "deci", "", "hecto", "kilo"),
 }
 
-_PINT_UREG = pint.UnitRegistry()
 
-
-def _fake(unit):
+def __fake(unit):
     return (1.0 * unit).to_base_units().magnitude
 
 
-def unit_naive_registry(ureg=_PINT_UREG, prefixes=None, units=None):
-    """a mock of pint.UnitRegistry() with a subset of the API, but working on pure floats"""
-    if prefixes is None:
-        prefixes = PREFIXES
-    if units is None:
-        units = UNITS
+def Quantity(magn, unit):
+    return magn * unit
 
-    self = {"dimensionless": 1.0}
+
+def distill(ureg: pint.UnitRegistry, jit=None, prefixes=None, units=None):
+    """Create a lite unit registry using numerical conversion factors.
+    The returned registry provides a subset of the Pint UnitRegistry API.
+
+    Args:
+        ureg: Standard Pint unit registry used to obtain conversion factors.
+        jit: Optional JIT decorator applied to the Quantity constructor.
+        prefixes: Optional dictionary of short and long unit prefixes.
+        units: Optional dictionary of short and long unit names.
+
+    Returns:
+        A lite registry whose unit attributes are numerical
+        conversion factors relative to base units.
+    """
+    jit = jit or (lambda x: x)
+    if prefixes is None:
+        prefixes = __DEFAULT_PREFIXES
+    if units is None:
+        units = __DEFAULT_UNITS
+
+    registry = {"dimensionless": 1.0}
     for prefix in prefixes["short"]:
         for unit in units["short"]:
             name = prefix + unit
-            self[name] = _fake(getattr(ureg, name))
+            registry[name] = __fake(getattr(ureg, name))
 
     for prefix in prefixes["long"]:
         for unit in units["long"]:
             name = prefix + unit
-            self[name] = _fake(getattr(ureg, name))
-            self[name + "s"] = _fake(getattr(ureg, name + "s"))
+            registry[name] = __fake(getattr(ureg, name))
+            registry[name + "s"] = __fake(getattr(ureg, name + "s"))
 
-    return namedtuple(typename="FakeUnitRegistry", field_names=self.keys())(**self)
-
-
-_UREG = unit_naive_registry(_PINT_UREG)
-
-
-class UnitAwareRegistry:  # pylint: disable=global-statement
-    """context manager enabling true Pint unit checks"""
-
-    def __enter__(*_):  # pylint: disable=no-self-argument
-        global _UREG
-        _UREG = _PINT_UREG
-        return _UREG
-
-    def __exit__(*_):  # pylint: disable=no-self-argument
-        global _UREG
-        _UREG = unit_naive_registry(_PINT_UREG)
+    return namedtuple(
+        typename="LiteUnitRegistry", field_names=(*registry.keys(), "Quantity")
+    )(**registry, Quantity=jit(Quantity))
