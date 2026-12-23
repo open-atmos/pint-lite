@@ -48,7 +48,7 @@ CI_version_pins = [
 
     "numba==0.68.1",
 
-    "jax==0.10.2; python_version == '3.11'",
+    "jax==0.12.1; python_version == '3.11'",
     "jax==0.12.1; python_version != '3.11'",
 
     "matplotlib==3.11.2",
